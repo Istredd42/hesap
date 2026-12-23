@@ -274,5 +274,9 @@ const fit=()=>{SC=$('c').clientWidth/912*2;$('s').style.transform='scale('+SC+')
 const KB={'*':'×','/':'÷','-':'−','+':'+',',':'.','.':'.','(':'(',')':')','Enter':'@eq','Backspace':'@del','Delete':'@ac','Escape':'@ac','ArrowLeft':'@l','ArrowRight':'@r','ArrowUp':'@u','ArrowDown':'@d','^':'{pow','s':'sin(','c':'cos(','t':'tan(','l':'ln(','g':'log(','r':'{sqrt','f':'{frac','p':'π','e':'e','a':'Ans','x':'X','y':'Y','=':'=',';':',','d':'@sd','!':'!','%':'%'};
 addEventListener('keydown',e=>{if(e.ctrlKey&&!e.altKey||e.metaKey)return;const a=/^\d$/.test(e.key)?e.key:KB[e.key];if(!a||e.key==='Dead')return;e.preventDefault();sh=al=0;try{key(a)}catch(x){err(etext(x))}draw();save()});
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+/* bilgisayarda uygulama penceresi hesap makinesinin oranına oturur */
+if(self===top&&!matchMedia('(display-mode:browser)').matches&&matchMedia('(hover:hover) and (pointer:fine)').matches){const R=912/1872;let lh=0,t;
+const snug=()=>{const dw=outerWidth-innerWidth,dh=outerHeight-innerHeight,mx=screen.availHeight-dh;let h=!lh?Math.min(innerHeight,mx*.85):Math.abs(innerHeight-lh)>2?innerHeight:innerWidth/R;h=Math.round(Math.max(420,Math.min(h,mx,520/R)));const w=Math.round(h*R);lh=h;if(Math.abs(innerWidth-w)>2||Math.abs(innerHeight-h)>2)resizeTo(w+dw,h+dh)};
+addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(snug,250)});setTimeout(snug,150)}
 load();fit();ro.observe($('c'));
 </script></body></html>
